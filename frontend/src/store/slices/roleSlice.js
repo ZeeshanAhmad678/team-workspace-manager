@@ -27,7 +27,7 @@ export const createRole = createAsyncThunk("roles/createRole", async ({ name, pe
 
 export const updateRole = createAsyncThunk("roles/updateRole", async ({ id, name, permissions }, thunkAPI) => {
     try {
-        const response = await api.put(`/roles/${id}`, { name, permissions });
+        const response = await api.patch(`/roles/${id}`, { name, permissions });
         return response.data.data;
     } catch (error) {
         return thunkAPI.rejectWithValue(error.response?.data?.message || "Failed to update role");
